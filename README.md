@@ -1,5 +1,9 @@
 # Jason Duran Dutton
 
+**SEFI Research — Scientific Engineering and Field Integration**
+
+Broad scientific and engineering research spanning computational physics, photonics, quantum information, scientific software, and applied engineering. The original Single Entity Field Interpretation is a specific research hypothesis within this broader program; its historical terminology and mathematical definitions are retained.
+
 ## Current photonics and scientific computing resume
 
 **[Download the two-page photonics laboratory resume (PDF)](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)** | [Readable resume source](master-resume/Jason_Duran_Dutton_Master_Resume.md) | [Interactive photonics workbench](https://sefi-photonics-workbench.jasondurandutton.chatgpt.site/)
