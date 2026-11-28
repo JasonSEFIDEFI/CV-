@@ -1,5 +1,12 @@
 # Jason Duran Dutton
 
+## Current photonics and scientific computing resume
+
+**[Download the two-page photonics laboratory resume (PDF)](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)** | [Readable resume source](master-resume/Jason_Duran_Dutton_Master_Resume.md) | [Interactive photonics workbench](https://sefi-photonics-workbench.jasondurandutton.chatgpt.site/)
+
+For research collaborators and hiring teams: photonic quantum information simulations, reproducible Python research, numerical benchmarks, experimental protocol interests and practical electrical diagnostics. Simulation and mathematical predictions are presented separately from unperformed optical hardware experiments.
+
+
 ## Featured research videos
 
 ### Watch on YouTube
@@ -20,7 +27,7 @@ I am currently enrolled at **American InterContinental University (AIU)**, pursu
 
 My long-term academic goal is a **PhD in computational physics**. I am connecting my information-technology studies with independent Python research, scientific computing, numerical modeling, testing, and reproducible software development. My preparation goals include deeper study of calculus, linear algebra, differential equations, numerical analysis, and theoretical physics.
 
-[Education and computational-physics pathway](ACADEMIC-PATHWAY.md) · [Current master résumé](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)
+[Education and computational-physics pathway](ACADEMIC-PATHWAY.md) · [Current photonics lab résumé](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)
 
 The BSIT is in progress. Doctoral study is a future goal; my current enrollment is in the bachelor's program.
 
@@ -50,7 +57,7 @@ The prototype asks a field engineering question: **What changed, what should we 
 | Practical output for an engineer | [Service report](https://github.com/JasonSEFIDEFI/SEFI-PY/blob/main/SEFI-PY%20Evolution/research/calibration_workbench/sample_output/service_report.md) |
 | Handling insufficient evidence | [Ambiguous-case report](https://github.com/JasonSEFIDEFI/SEFI-PY/blob/main/SEFI-PY%20Evolution/research/calibration_workbench/sample_output/ambiguous_report.md) |
 | Actual results and limitations | [Validation record](https://github.com/JasonSEFIDEFI/SEFI-PY/blob/main/SEFI-PY%20Evolution/research/calibration_workbench/VALIDATION.md) |
-| Professional experience | [Resume PDF](master-resume/Jason_Duran_Dutton_Master_Resume.pdf) · [Resume source](master-resume/Jason_Duran_Dutton_Master_Resume.md) |
+| Professional experience | [Resume PDF](master-resume/Jason_Duran_Dutton_Master_Resume.pdf) · [Current résumé source](master-resume/Jason_Duran_Dutton_Master_Resume.md) |
 
 The visual demonstration is included as `sample_output/index.html`; download the workbench and open it locally. GitHub displays its source rather than hosting the page.
 
@@ -130,7 +137,7 @@ This troubleshooting methodology remains central to all of my engineering and re
 
 This experience is the basis for the proposed engineering contribution. The prototype does not imply prior hands-on operation of a trapped-ion quantum computer or specific RF instruments. Equipment-specific training and validation would be part of a new role.
 
-The linked master résumé is the current career summary. Earlier application-specific résumés remain in the repository as historical versions and may predate the current education update.
+The linked two-page photonics résumé is the current public-facing career summary for research and laboratory opportunities. Earlier application-specific résumés remain historical records.
 
 ## Research and software portfolio
 
@@ -158,11 +165,11 @@ SEFI, DEFI, and GWFM remain research proposals. Current classical numerical resu
 
 
 
-## Master Resume
+## Current lab-focused resume
 
-[Download the comprehensive master resume PDF](master-resume/Jason_Duran_Dutton_Master_Resume.pdf) · [Editable Markdown source](master-resume/Jason_Duran_Dutton_Master_Resume.md) · [Evidence basis and unresolved record details](master-resume/EVIDENCE_BASIS.md).
+[Download the photonics laboratory resume PDF](master-resume/Jason_Duran_Dutton_Master_Resume.pdf) · [Readable resume source](master-resume/Jason_Duran_Dutton_Master_Resume.md).
 
-Education updated October 26, 2026. Covers industrial, automotive, software and research work. Historical credentials and disputed dates remain qualified; manuscripts are not presented as accepted publications.
+Updated November 27, 2026. This two-page version focuses on photonic quantum information, computational methods, experimental-readiness, and relevant electrical engineering experience. Historical records are retained elsewhere in the repository, not presented as current hiring materials.
 
 ## Research synchronization - October 18, 2026
 
