@@ -1,5 +1,12 @@
 # Jason Duran Dutton
 
+## Research context — December 2026
+
+Current independent research emphasizes constrained Hamiltonian dynamics, exact symbolic computation, geometric realizability and reproducibility. Graduate physics and a doctorate by publication are objectives, not awarded degrees.
+
+[Current mathematical roadmap](https://github.com/JasonSEFIDEFI/SEFI-PY/pull/14) · [Published foundational milestone](https://github.com/JasonSEFIDEFI/SEFI-PY/blob/0f573a96e0842ef78ec21064ded28ec2c9f3242f/research/foundational_audit/CP098/CHECKPOINT_R29FB_2026-12-01.md)
+
+
 **SEFI Research — Scientific Engineering and Field Integration**
 
 Broad scientific and engineering research spanning computational physics, photonics, quantum information, scientific software, and applied engineering. The original Single Entity Field Interpretation is a specific research hypothesis within this broader program; its historical terminology and mathematical definitions are retained.
