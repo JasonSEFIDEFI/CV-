@@ -15,7 +15,6 @@ Broad scientific and engineering research spanning computational physics, photon
 
 ## Current photonics and scientific computing resume
 
-**[Download the two-page photonics laboratory resume (PDF)](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)** | [Readable resume source](master-resume/Jason_Duran_Dutton_Master_Resume.md) | [Interactive photonics workbench](https://sefi-photonics-workbench.jasondurandutton.chatgpt.site/)
 
 For research collaborators and hiring teams: photonic quantum information simulations, reproducible Python research, numerical benchmarks, experimental protocol interests and practical electrical diagnostics. Simulation and mathematical predictions are presented separately from unperformed optical hardware experiments.
 
@@ -24,14 +23,11 @@ For research collaborators and hiring teams: photonic quantum information simula
 
 ### Watch on YouTube
 
-- [Geometric Photonic Quantum Error Correction — narrated abstract](https://youtu.be/ICITJzIhq30)
 - [Single Entity Field Interpretation — graphical abstract](https://youtu.be/OifuoTEW7PI)
 - [Unified Geometric Field Theory — research video abstract](https://youtu.be/j3l01r9OOj8)
 
 
-[![Narrated photonics research abstract](https://raw.githubusercontent.com/JasonSEFIDEFI/SEFI-Manuscripts/main/media/video-abstracts/photonics_poster.png)](https://youtu.be/ICITJzIhq30)
 
-**[Watch or download all three graphical abstracts](https://github.com/JasonSEFIDEFI/SEFI-Manuscripts/tree/main/media/video-abstracts)** — narrated photonic error-correction proposal, Single Entity Field Interpretation graphical abstract, and unified geometric field research overview. Independent research proposals and illustrative models; not accepted publications or experimental confirmations.
 
 
 ## Current education and academic direction
