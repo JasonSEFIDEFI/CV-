@@ -1,79 +1,55 @@
-"""Render the current Markdown master résumé to PDF (requires ReportLab)."""
+"""Render the single canonical master resume PDF at the repository root (ReportLab)."""
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape
-from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,PageBreak,KeepTogether
+from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable, PageBreak
 ROOT=Path(__file__).resolve().parent
-source=ROOT/'Jason_Duran_Dutton_Master_Resume.md'
-output=ROOT/'Jason_Duran_Dutton_Master_Resume.pdf'
-regular=Path('C:/Windows/Fonts/calibri.ttf')
-bold=Path('C:/Windows/Fonts/calibrib.ttf')
-if regular.exists() and bold.exists():
-    pdfmetrics.registerFont(TTFont('Resume',str(regular)))
-    pdfmetrics.registerFont(TTFont('Resume-Bold',str(bold)))
-    pdfmetrics.registerFontFamily('Resume',normal='Resume',bold='Resume-Bold')
-    normal,boldname='Resume','Resume-Bold'
+# Use DejaVu on Linux; use Calibri on Windows when available.
+font_sets=[
+ (Path('/usr/share/fonts/truetype/dejavu'),('DejaVuSans.ttf','DejaVuSans-Bold.ttf','DejaVuSans-Oblique.ttf')),
+ (Path('C:/Windows/Fonts'),('calibri.ttf','calibrib.ttf','calibrii.ttf')),
+]
+for folder,files in font_sets:
+ if all((folder/f).is_file() for f in files):
+  for name,file in zip(('Body','Bold','Italic'),files):
+   pdfmetrics.registerFont(TTFont(name,str(folder/file)))
+  break
 else:
-    normal,boldname='Helvetica','Helvetica-Bold'
-
-ink=HexColor('#222d38');accent=HexColor('#183c53');muted=HexColor('#536171')
-body=ParagraphStyle('body',fontName=normal,fontSize=9.8,leading=12.5,textColor=ink,spaceAfter=5)
-styles={
-    1:ParagraphStyle('name',parent=body,fontName=boldname,fontSize=23,leading=28,spaceAfter=7,keepWithNext=True),
-    2:ParagraphStyle('section',parent=body,fontName=boldname,fontSize=11.6,leading=14.2,textColor=accent,spaceBefore=9,spaceAfter=5,keepWithNext=True),
-    3:ParagraphStyle('role',parent=body,fontName=boldname,fontSize=10.4,leading=13.2,spaceBefore=5,spaceAfter=3,keepWithNext=True)}
-bullet=ParagraphStyle('bullet',parent=body,leftIndent=12,firstLineIndent=0,bulletIndent=1,spaceAfter=3)
-
-def clean(s):
-    for a,b in [('—','-'),('–','-'),('‑','-'),('’',"'"),('‘',"'"),('“','"'),('”','"')]:s=s.replace(a,b)
-    return s
-
-def inline(s):
-    s=escape(clean(s))
-    s=re.sub(r'\*\*(.*?)\*\*',r'<b>\1</b>',s)
-    s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<link href="\2" color="#183c53">\1</link>',s)
-    return s
-
-story=[];pending=[]
-def flush():
-    if pending:
-        story.append(Paragraph(inline(' '.join(pending)),body))
-        pending.clear()
-
-for raw in source.read_text(encoding='utf-8').splitlines():
-    line=raw.strip()
-    if line.startswith('<!-- Page'):
-        flush();story.append(PageBreak())
-    elif not line:
-        flush()
-    elif line.startswith('#'):
-        flush();m=re.match(r'^(#{1,3})\s+(.*)$',line)
-        if m:story.append(Paragraph(inline(m[2]),styles[len(m[1])]))
-    elif line.startswith('- '):
-        flush();story.append(Paragraph(inline(line[2:]),bullet,bulletText='•'))
-    else:pending.append(line)
-flush()
-
-def decorate(c,doc):
-    c.saveState()
-    if doc.page>1:
-        c.setFont(boldname,9);c.setFillColor(accent)
-        c.drawString(48,766,'JASON DURAN DUTTON')
-        c.setFont(normal,8);c.setFillColor(muted)
-        c.drawRightString(564,766,'MASTER RESUME')
-    c.setStrokeColor(HexColor('#d9e0e6'));c.setLineWidth(.4);c.line(48,35,564,35)
-    c.setFont(normal,8);c.setFillColor(muted)
-    c.drawString(48,23,'Education updated October 26, 2026')
-    c.drawRightString(564,23,str(doc.page))
-    c.restoreState()
-
-doc=SimpleDocTemplate(str(output),pagesize=(612,792),leftMargin=48,rightMargin=48,topMargin=45,bottomMargin=46,
-    title='Jason Duran Dutton - Master Resume',author='Jason Duran Dutton',
-    subject='Current education, professional experience and independent research')
-doc.build(story,onFirstPage=decorate,onLaterPages=decorate)
-print(output)
+ raise RuntimeError('Install DejaVu Sans or Calibri fonts before generating the resume.')
+pdfmetrics.registerFontFamily('Body',normal='Body',bold='Bold',italic='Italic')
+navy=colors.HexColor('#18334A'); ink=colors.HexColor('#242C33'); muted=colors.HexColor('#4D5965')
+def sty(name,fs,leading,font='Body',color=ink,sa=0,sb=0,**kw): return ParagraphStyle(name,fontName=font,fontSize=fs,leading=leading,textColor=color,spaceAfter=sa,spaceBefore=sb,**kw)
+styles={'name':sty('Name',22,26,'Bold',navy,2),'header':sty('Header',10,13,'Bold',navy,4),'contact':sty('Contact',9,12,'Body',muted,2),'section':sty('Section',10.5,13,'Bold',navy,3,7,keepWithNext=True),'body':sty('Body',9.1,12,'Body',ink,3),'bullet':sty('Bullet',9.1,11.9,'Body',ink,2,leftIndent=12,firstLineIndent=-10),'job':sty('Job',9.2,12,'Bold',ink,2,5,keepWithNext=True)}
+def transform(s):
+ s=escape(s.replace('—','-').replace('–','-'))
+ s=re.sub(r'\*\*(.*?)\*\*',r'<b>\1</b>',s)
+ s=re.sub(r'\[([^\]]+)\]\((https?://[^)]+)\)',r'<link href="\2" color="#225A80"><u>\1</u></link>',s)
+ s=re.sub(r'\*([^*]+)\*',r'<i>\1</i>',s)
+ return s
+def para(s,k='body'):return Paragraph(transform(s),styles[k])
+lines=(ROOT/'Jason_Duran_Dutton_Master_Resume.md').read_text(encoding='utf-8').splitlines()
+story=[]
+for n,l in enumerate(lines):
+ if not l.strip():continue
+ if l.startswith('# '):story.append(para(l[2:],'name'))
+ elif n==1:story.append(para(l,'header'))
+ elif l.startswith('Castlewood') or l.startswith('[Research portfolio]'): 
+  story.append(para(l,'contact'))
+  if l.startswith('[Research portfolio]'):story.extend([Spacer(1,5),HRFlowable(width='100%',thickness=1,color=colors.HexColor('#98ABB9'))])
+ elif l.startswith('## '):
+  if l=='## Professional Experience':story += [PageBreak(),para('Jason Duran Dutton','name'),para('Professional Experience & Research Portfolio','header'),HRFlowable(width='100%',thickness=1,color=colors.HexColor('#98ABB9'))]
+  story.append(para(l[3:].upper(),'section'))
+ elif l.startswith('- '):story.append(para('• '+l[2:],'bullet'))
+ elif l.startswith('**'):story.append(para(l.strip(),'job'))
+ else:story.append(para(l))
+def page(canvas,doc):
+ canvas.setFont('Body',8);canvas.setFillColor(muted)
+ canvas.drawString(42,23,'Jason Duran Dutton | Master résumé')
+ canvas.drawRightString(570,23,str(doc.page))
+p=ROOT.parent/'Master Resume.pdf'
+SimpleDocTemplate(str(p),pagesize=letter,leftMargin=42,rightMargin=42,topMargin=35,bottomMargin=37,title='Jason Duran Dutton | Master Resume',author='Jason Duran Dutton').build(story,onFirstPage=page,onLaterPages=page)

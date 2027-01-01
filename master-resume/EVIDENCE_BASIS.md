@@ -13,3 +13,8 @@ Public resume includes a professional email/phone already supplied for career us
 Deliverables: readable PDF and editable Markdown source. Updated artifacts are new files in master-resume; legacy resumes and the separate archive draft are preserved.
 
 The education update publishes only the author-confirmed program and academic goal. Private admissions correspondence, identifiers, financial information and student records are excluded. Current PDF and Markdown education wording are kept consistent; older application-specific files remain historical versions.
+
+
+## January 2027 consolidation
+
+The sole current master résumé PDF is [Master Resume.pdf](../Master%20Resume.pdf) at the repository root. The editable Markdown source and build script remain here for maintenance; the obsolete LaTeX source and duplicate PDF are retained in Git history only. This historical evidence record describes earlier editions, not an independently verified assessment of the new résumé.

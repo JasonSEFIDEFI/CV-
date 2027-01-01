@@ -34,8 +34,7 @@ My current degree is the BSIT. A PhD in computational physics is my intended fut
 
 ## Current career documents
 
-- [Master résumé PDF](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)
-- [Editable master résumé](master-resume/Jason_Duran_Dutton_Master_Resume.md)
+- [Master résumé PDF](Master%20Resume.pdf)
 - [Research portfolio](https://github.com/JasonSEFIDEFI/Research)
 - [Scientific software](https://github.com/JasonSEFIDEFI/SEFI-PY)
 

@@ -4,7 +4,7 @@
 
 I approach research and engineering the way I approach troubleshooting: define the problem, isolate the variables, design a test, follow the evidence, and verify the result.
 
-**[Master résumé (PDF)](master-resume/Jason_Duran_Dutton_Master_Resume.pdf)** · [Résumé source](master-resume/Jason_Duran_Dutton_Master_Resume.md) · [LinkedIn](https://www.linkedin.com/in/jasondurandutton) · [Email](mailto:sefidefi@outlook.com)
+**[Master résumé (PDF)](Master%20Resume.pdf)** · [LinkedIn](https://www.linkedin.com/in/jasondurandutton) · [Email](mailto:sefidefi@outlook.com)
 
 ## Selected work for employers and academic reviewers
 
